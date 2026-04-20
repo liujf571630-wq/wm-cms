@@ -1,0 +1,11 @@
+node_modules
+.pnpm-store
+.turbo
+.next
+coverage
+playwright-report
+test-results
+dist
+.DS_Store
+packages/db/generated
+*.tsbuildinfo

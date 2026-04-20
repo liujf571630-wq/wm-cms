@@ -1,0 +1,106 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Organization {
+  id        String               @id @default(cuid())
+  name      String
+  sites     Site[]
+  members   OrganizationMember[]
+  createdAt DateTime             @default(now())
+}
+
+model OrganizationMember {
+  id             String       @id @default(cuid())
+  organizationId String
+  email          String
+  role           String
+  organization   Organization @relation(fields: [organizationId], references: [id])
+}
+
+model Site {
+  id                String               @id @default(cuid())
+  organizationId    String
+  name              String
+  slug              String               @unique
+  siteType          String
+  defaultLocale     String
+  activeLocales     Json
+  currentTemplateId String?
+  organization      Organization         @relation(fields: [organizationId], references: [id])
+  pages             Page[]
+  products          Product[]
+  snapshots         PublishSnapshot[]
+  leads             Lead[]
+  createdAt         DateTime             @default(now())
+}
+
+model Template {
+  id        String   @id @default(cuid())
+  key       String   @unique
+  name      String
+  version   String
+  siteTypes Json
+  manifest  Json
+  createdAt DateTime @default(now())
+}
+
+model Page {
+  id       String @id @default(cuid())
+  siteId   String
+  pageType String
+  slug     String
+  seo      Json
+  status   String
+  blocks   Json
+  site     Site   @relation(fields: [siteId], references: [id])
+}
+
+model Product {
+  id         String @id @default(cuid())
+  siteId     String
+  sku        String?
+  status     String
+  baseLocale String
+  content    Json
+  site       Site   @relation(fields: [siteId], references: [id])
+}
+
+model LocaleVariant {
+  id         String @id @default(cuid())
+  entityType String
+  entityId   String
+  locale     String
+  status     String
+  overrides  Json
+
+  @@unique([entityType, entityId, locale])
+}
+
+model PublishSnapshot {
+  id        String   @id @default(cuid())
+  siteId    String
+  locale    String
+  version   Int
+  status    String
+  payload   Json
+  createdAt DateTime @default(now())
+  site      Site     @relation(fields: [siteId], references: [id])
+}
+
+model Lead {
+  id         String   @id @default(cuid())
+  siteId     String
+  sourceType String
+  sourcePage String?
+  locale     String
+  payload    Json
+  status     String
+  createdAt  DateTime @default(now())
+  site       Site     @relation(fields: [siteId], references: [id])
+}

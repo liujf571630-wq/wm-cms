@@ -1,0 +1,37 @@
+{
+  "name": "@wm/template-sdk",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./manifest": {
+      "types": "./dist/manifest.d.ts",
+      "import": "./dist/manifest.js"
+    },
+    "./block-schema": {
+      "types": "./dist/block-schema.d.ts",
+      "import": "./dist/block-schema.js"
+    },
+    "./validate-manifest": {
+      "types": "./dist/validate-manifest.d.ts",
+      "import": "./dist/validate-manifest.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "lint": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "zod": "^3.25.76"
+  }
+}

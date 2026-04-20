@@ -1,0 +1,15 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "outDir": "dist",
+    "declaration": true,
+    "emitDeclarationOnly": false,
+    "sourceMap": false,
+    "incremental": false
+  },
+  "exclude": [
+    "src/**/*.test.ts",
+    "node_modules"
+  ]
+}
